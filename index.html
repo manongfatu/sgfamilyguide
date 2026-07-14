@@ -1,426 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a1628" />
-  <title>Singapore Family Trip | Family Trip Guide</title>
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/satoshi" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0F2027">
+<title>SG Trip · Sep 7–13</title>
+<meta name="description" content="Singapore trip itinerary — editable, offline-friendly, built for phones.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚇</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Scroll progress -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Hero -->
-  <header class="hero" id="hero">
-    <div class="hero-bg">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-        <source src="https://cdn.coverr.co/videos/coverr-singapore-marina-bay-sands-at-dusk-4697332/4697332-1080p.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay"></div>
+<!-- ===================== APP HEADER ===================== -->
+<header class="app-header" id="appHeader">
+  <div class="header-row">
+    <div class="header-title">
+      <span class="eyebrow">SIN · 07–13 SEP</span>
+      <h1>Singapore Trip</h1>
     </div>
-    <div class="hero-content">
-      <h1 class="hero-title">Singapore Family Trip</h1>
-      <p class="hero-dates">Sep 7 – 13, 2026</p>
-      <p class="hero-participants">MJ · Jurris · Geo · Kenneth · Galland · Kent</p>
-      <p class="hero-accommodation">Staying at <strong>Wink Capsule Hostel Downtown</strong> · Nearest MRT: Telok Ayer (DT)</p>
-      <a href="#day-1" class="btn-hero" id="startPlanBtn">Start Today's Plan</a>
-    </div>
-    <div class="scroll-indicator" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-arrow"></div>
-    </div>
-  </header>
+    <button class="icon-btn" id="editToggle" aria-pressed="false" title="Edit itinerary">
+      <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      <span class="icon-btn-label">Edit</span>
+    </button>
+  </div>
+  <div class="header-strip" id="headerStrip">
+    <span id="countdownText">—</span>
+  </div>
+</header>
 
-  <!-- Sticky Nav -->
-  <nav class="nav-sticky" id="navSticky">
-    <div class="nav-inner">
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#day-1" class="nav-link active">Day 1</a></li>
-        <li><a href="#day-2" class="nav-link">Day 2</a></li>
-        <li><a href="#day-3" class="nav-link">Day 3</a></li>
-        <li><a href="#day-4" class="nav-link">Day 4</a></li>
-        <li><a href="#day-5" class="nav-link">Day 5</a></li>
-        <li><a href="#day-6" class="nav-link">Day 6</a></li>
-        <li><a href="#day-7" class="nav-link">Day 7</a></li>
-        <li><a href="#suggestions" class="nav-link">Suggestions</a></li>
+<!-- ===================== TAB: ITINERARY ===================== -->
+<main class="tab-panel" id="tab-itinerary" data-tab="itinerary">
+
+  <nav class="day-rail" id="dayRail" aria-label="Choose day"></nav>
+
+  <div id="dayContent" class="day-content"></div>
+
+  <button class="fab" id="addActivityBtn" title="Add activity" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M11 5h2v14h-2z"/><path fill="currentColor" d="M5 11h14v2H5z"/></svg>
+  </button>
+</main>
+
+<!-- ===================== TAB: TRANSIT ===================== -->
+<main class="tab-panel" id="tab-transit" data-tab="transit" hidden>
+  <div class="panel-inner">
+
+    <section class="card info-card">
+      <h2>Walk or ride?</h2>
+      <p class="muted">Singapore is walkable but humid. Quick rule while you're figuring it out:</p>
+      <ul class="rule-list">
+        <li><span class="rule-tag walk">Walk</span> under ~1.2&nbsp;km, or under 15 min — usually faster than waiting for a train once you count walking to the platform.</li>
+        <li><span class="rule-tag train">Train</span> anything further, or if it's raining — nearly every mall and station connects via covered walkways downtown.</li>
+        <li><span class="rule-tag grab">Grab</span> late at night, with bags, or a group of 6 splitting a fare beats 6 train tickets.</li>
       </ul>
+    </section>
+
+    <section class="card">
+      <h2>MRT lines you'll use</h2>
+      <p class="muted">Tap a line to see where it takes you this trip.</p>
+      <div class="line-legend" id="lineLegend"></div>
+    </section>
+
+    <section class="card">
+      <h2>Getting a fare card</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><p>Tap any contactless bank card / phone wallet (Visa, Mastercard) straight on the gantry — no top-up needed, works like SimplyGo.</p></div>
+        <div class="step"><span class="step-num">2</span><p>Or grab an EZ-Link card from any 7-Eleven / station TVM if you'd rather not use a foreign card everywhere.</p></div>
+        <div class="step"><span class="step-num">3</span><p>Same card taps buses too — fare caps automatically per day.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>System map</h2>
+      <p class="muted">Full official MRT + LRT map for zooming into stations we're not covering below.</p>
+      <button class="btn btn-secondary btn-block" id="openMapBtn">Open MRT map</button>
+    </section>
+
+    <section class="card">
+      <h2>Good habits</h2>
+      <ul class="tip-list">
+        <li>Peak hours 8–9am &amp; 6–7:30pm — trains get packed, budget extra time.</li>
+        <li>Stand clear of doors, let people off first, keep right on escalators.</li>
+        <li>No food or drink (incl. water) inside paid gates — fines are enforced.</li>
+        <li>Aircon is strong everywhere — bring a light layer.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===================== TAB: INFO ===================== -->
+<main class="tab-panel" id="tab-info" data-tab="info" hidden>
+  <div class="panel-inner">
+
+    <section class="card">
+      <h2>The crew</h2>
+      <div class="crew-list" id="crewList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Base camp</h2>
+      <p class="stay-name">Wink Capsule Hostel Downtown</p>
+      <p class="muted">Nearest station: <strong>Telok Ayer (DT2)</strong> — ~6 min walk</p>
+      <a class="btn btn-secondary btn-block" id="hostelMapLink" href="#" target="_blank" rel="noopener">Open in Maps</a>
+    </section>
+
+    <section class="card">
+      <h2>Weather, first week of Sept</h2>
+      <p class="muted">Tail end of the dry-ish stretch before the wetter monsoon transition — expect <strong>26–32°C</strong>, high humidity, and short, heavy afternoon or evening downpours. Mornings are usually clear.</p>
+      <ul class="tip-list">
+        <li>Pack a compact umbrella over a raincoat — showers are brief and intense.</li>
+        <li>Refillable water bottle — free water points at malls &amp; attractions.</li>
+        <li>Breathable clothing; you'll swing between outdoor heat and indoor aircon all day.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Rain backup plan</h2>
+      <p class="muted">If a downpour hits mid-plan, these are all indoors and MRT-linked:</p>
+      <div class="chip-row">
+        <span class="chip">Jewel Changi</span>
+        <span class="chip">ArtScience Museum</span>
+        <span class="chip">National Museum</span>
+        <span class="chip">Orchard malls</span>
+        <span class="chip">Bugis Junction</span>
+        <span class="chip">Chinatown Complex</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Good to know</h2>
+      <ul class="tip-list">
+        <li>Emergency: <strong>999</strong> (police) · <strong>995</strong> (ambulance/fire)</li>
+        <li>Tipping isn't expected — most bills already include a 10% service charge + 9% GST.</li>
+        <li>Jaywalking and littering fines are real and enforced — use crossings and bins.</li>
+        <li>Vaping and e-cigarettes are illegal to bring in or use.</li>
+      </ul>
+    </section>
+
+    <section class="card danger-zone">
+      <h2>Reset data</h2>
+      <p class="muted">Editing is saved to this device only. If things get messy, restore the original plan.</p>
+      <button class="btn btn-danger btn-block" id="resetBtn">Reset itinerary to default</button>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<nav class="bottom-nav" aria-label="Sections">
+  <button class="nav-btn is-active" data-tab="itinerary">
+    <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M4 4h16v2H4zM4 11h16v2H4zM4 18h10v2H4z"/></svg>
+    <span>Itinerary</span>
+  </button>
+  <button class="nav-btn" data-tab="transit">
+    <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M12 2c-4.42 0-8 .5-8 4v10.5A2.5 2.5 0 0 0 6.5 19L5 20.5v.5h3.23l2-2H14l2 2h3v-.5L17.5 19a2.5 2.5 0 0 0 2.5-2.5V6c0-3.5-3.58-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-6H6V6h5v5zm2 0V6h5v5h-5zm3.5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+    <span>Transit</span>
+  </button>
+  <button class="nav-btn" data-tab="info">
+    <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <span>Trip Info</span>
+  </button>
+</nav>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===================== MAP MODAL ===================== -->
+<div class="modal" id="mapModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>Singapore MRT &amp; LRT map</h3>
+      <button class="icon-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18.3 5.71 12 12.01l-6.3-6.3-1.41 1.41L10.59 13.4l-6.3 6.3 1.41 1.41 6.3-6.3 6.3 6.3 1.41-1.41-6.3-6.3 6.3-6.3z"/></svg>
+      </button>
     </div>
-  </nav>
-
-  <!-- Mobile bottom nav -->
-  <nav class="nav-bottom" id="navBottom" aria-label="Day navigation">
-    <button class="nav-bottom-btn" data-day="1">1</button>
-    <button class="nav-bottom-btn" data-day="2">2</button>
-    <button class="nav-bottom-btn" data-day="3">3</button>
-    <button class="nav-bottom-btn" data-day="4">4</button>
-    <button class="nav-bottom-btn" data-day="5">5</button>
-    <button class="nav-bottom-btn" data-day="6">6</button>
-    <button class="nav-bottom-btn" data-day="7">7</button>
-    <a href="#suggestions" class="nav-bottom-btn">★</a>
-  </nav>
-
-  <!-- Floating buttons -->
-  <button class="float-btn today-plan" id="todayPlanBtn" aria-label="Today's plan">Today's Plan</button>
-  <button class="float-btn mrt-map-btn" id="mrtMapBtn" aria-label="Singapore MRT map">Singapore MRT Map</button>
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-
-  <!-- Sticky day label (shown while scrolling) -->
-  <div class="sticky-day-label" id="stickyDayLabel" aria-hidden="true"></div>
-
-  <main>
-    <!-- Day 1 -->
-    <section class="day-section" id="day-1" data-day="1">
-      <div class="day-header">
-        <h2 class="day-title">Day 1</h2>
-        <p class="day-date">Sunday, Sep 7 — Arrival & Jewel Changi</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">14:00</span>
-          <span class="card-badge">Arrival</span>
-          <h3>Changi Airport → Wink Capsule Hostel Downtown</h3>
-          <p>Land at Changi, clear customs, collect luggage. Transfer to Wink Capsule Hostel Downtown (nearest MRT: Telok Ayer, ~6 min walk).</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">15:30</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Jewel Changi</h3>
-          <p>Explore the Rain Vortex, Canopy Park, and Shiseido Forest Valley. Light dinner at Jewel.</p>
-          <div class="media-strip" aria-label="Jewel Changi photos">
-            <button type="button" class="media-thumb" data-src="https://picsum.photos/seed/jewel1/800/534" data-alt="Jewel Rain Vortex"><img src="https://picsum.photos/seed/jewel1/400/267" alt="Jewel Rain Vortex" loading="lazy" width="120" height="80" /></button>
-            <button type="button" class="media-thumb" data-src="https://picsum.photos/seed/jewel2/800/534" data-alt="Changi Airport"><img src="https://picsum.photos/seed/jewel2/400/267" alt="Changi" loading="lazy" width="120" height="80" /></button>
-            <button type="button" class="media-thumb" data-src="https://picsum.photos/seed/jewel3/800/534" data-alt="Singapore skyline"><img src="https://picsum.photos/seed/jewel3/400/267" alt="Skyline" loading="lazy" width="120" height="80" /></button>
-          </div>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">20:00</span>
-          <span class="card-badge rest">Rest</span>
-          <h3>Check-in & Rest</h3>
-          <p>Settle in, unpack, early rest for the week ahead.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Airport → Hostel:</strong> Changi Airport <span class="mrt-line ew">EW</span> to Bugis (change) → <span class="mrt-line dt">DT</span> to Telok Ayer. Walk ~6 min to Wink Capsule Hostel.</p>
-          <p class="mrt-meta">~45 min total · EW then DT</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Jewel (optional):</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Bugis → <span class="mrt-line ew">EW</span> to Changi Airport (Jewel).</p>
-          <p class="mrt-meta">~35 min</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 2 -->
-    <section class="day-section" id="day-2" data-day="2">
-      <div class="day-header">
-        <h2 class="day-title">Day 2</h2>
-        <p class="day-date">Monday, Sep 8 — Marina Bay & Spectra</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">08:00</span>
-          <span class="card-badge food">Food</span>
-          <h3>Breakfast near accommodation</h3>
-          <p>Local kopi and kaya toast or hotel breakfast.</p>
-        </div>
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">09:30</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Marina Bay Sands & Promenade</h3>
-          <p>Walk the waterfront, Art Park, views of the skyline.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">12:30</span>
-          <span class="card-badge food">Food</span>
-          <h3>Lunch at Marina Bay</h3>
-          <p>Options: food court at The Shoppes or Lau Pa Sat.</p>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">20:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Spectra Light & Water Show</h3>
-          <p>Evening show at Marina Bay (check times). Free, outdoor.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Marina Bay / Bayfront:</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Downtown → Bayfront (2 stops).</p>
-          <p class="mrt-meta">~10 min</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 3 -->
-    <section class="day-section" id="day-3" data-day="3">
-      <div class="day-header">
-        <h2 class="day-title">Day 3</h2>
-        <p class="day-date">Tuesday, Sep 9 — Sentosa & Universal Studios</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">08:30</span>
-          <span class="card-badge transport">Transport</span>
-          <h3>To Sentosa</h3>
-          <p>MRT to HarbourFront, then Sentosa Express or cable car.</p>
-        </div>
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">10:00 – 18:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Universal Studios Singapore</h3>
-          <p>Full day: rides, shows, character meets. Stay for evening if desired.</p>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">19:00</span>
-          <span class="card-badge rest">Rest</span>
-          <h3>Return to hostel</h3>
-          <p>Sentosa Express back to HarbourFront, then MRT to Telok Ayer.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → HarbourFront:</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Bugis (change) → <span class="mrt-line ew">EW</span> to Outram Park (change) → <span class="mrt-line ne">NE</span> to HarbourFront. Then Sentosa Express or cable car.</p>
-          <p class="mrt-meta">~20 min MRT + Sentosa Express</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>HarbourFront → Hostel:</strong> <span class="mrt-line ne">NE</span> to Outram Park → <span class="mrt-line ew">EW</span> to Bugis → <span class="mrt-line dt">DT</span> to Telok Ayer.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 4 -->
-    <section class="day-section" id="day-4" data-day="4">
-      <div class="day-header">
-        <h2 class="day-title">Day 4</h2>
-        <p class="day-date">Wednesday, Sep 10 — ArtScience & Night Safari</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">09:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>ArtScience Museum</h3>
-          <p>Exhibitions and immersive experiences. Book tickets in advance.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">12:30</span>
-          <span class="card-badge food">Food</span>
-          <h3>Lunch at Bayfront / Marina area</h3>
-          <p>Then head north for Night Safari.</p>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">18:30</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Night Safari</h3>
-          <p>MRT to Ang Mo Kio, then Mandai Khatib Shuttle or 138 bus to Night Safari.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Bayfront (ArtScience / Marina):</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Downtown → Bayfront (2 stops).</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Bayfront / Marina → Night Safari:</strong> Bayfront <span class="mrt-line dt">DT</span> → Newton (change) → <span class="mrt-line ns">NS</span> to Ang Mo Kio. Then Mandai Khatib Shuttle or bus 138 to Night Safari.</p>
-          <p class="mrt-meta">~35 min MRT + shuttle</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Ang Mo Kio → Hostel:</strong> <span class="mrt-line ns">NS</span> to Newton → <span class="mrt-line dt">DT</span> to Telok Ayer.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 5 -->
-    <section class="day-section" id="day-5" data-day="5">
-      <div class="day-header">
-        <h2 class="day-title">Day 5</h2>
-        <p class="day-date">Thursday, Sep 11 — Gardens by the Bay</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">09:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Gardens by the Bay</h3>
-          <p>Flower Dome, Cloud Forest, Supertree Grove. Morning visit for cooler weather.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">12:30</span>
-          <span class="card-badge food">Food</span>
-          <h3>Lunch at Gardens or Marina</h3>
-          <p>In-garden eateries or short walk to Marina area.</p>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">19:45</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Supertree Grove light show</h3>
-          <p>Evening OCBC Garden Rhapsody (free).</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Gardens by the Bay (Bayfront):</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Downtown → Bayfront (2 stops).</p>
-          <p class="mrt-meta">~10 min</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 6 -->
-    <section class="day-section" id="day-6" data-day="6">
-      <div class="day-header">
-        <h2 class="day-title">Day 6</h2>
-        <p class="day-date">Friday, Sep 12 — Cultural heritage</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">09:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Chinatown</h3>
-          <p>Buddha Tooth Relic Temple, street food, souvenirs.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">12:00</span>
-          <span class="card-badge food">Food</span>
-          <h3>Lunch in Chinatown</h3>
-          <p>Maxwell Food Centre or Chinatown Complex.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">14:00</span>
-          <span class="card-badge attraction">Attraction</span>
-          <h3>Little India</h3>
-          <p>Tekka Centre, Sri Veeramakaliamman Temple, Mustafa Centre.</p>
-        </div>
-        <div class="timeline-card" data-period="evening">
-          <span class="card-time">17:30</span>
-          <span class="card-badge rest">Rest</span>
-          <h3>Orchard or back to hostel</h3>
-          <p>Optional Orchard Road stroll, then back to Wink Capsule Hostel.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Chinatown:</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Chinatown (1 stop).</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Chinatown → Little India:</strong> Chinatown <span class="mrt-line ne">NE</span> → Clarke Quay → Dhoby Ghaut → Little India (3 stops).</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Little India → Orchard:</strong> Little India <span class="mrt-line ne">NE</span> → Dhoby Ghaut (change) → <span class="mrt-line ns">NS</span> to Orchard.</p>
-        </div>
-        <div class="mrt-route-block">
-          <p><strong>Orchard → Hostel:</strong> Orchard <span class="mrt-line ns">NS</span> → Newton (change) → <span class="mrt-line dt">DT</span> to Telok Ayer.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Day 7 -->
-    <section class="day-section" id="day-7" data-day="7">
-      <div class="day-header">
-        <h2 class="day-title">Day 7</h2>
-        <p class="day-date">Saturday, Sep 13 — Departure</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-card" data-period="morning">
-          <span class="card-time">08:00</span>
-          <span class="card-badge transport">Transport</span>
-          <h3>Check out & Changi Airport</h3>
-          <p>Leave Wink Capsule Hostel for Changi with enough time for Jewel last look and check-in.</p>
-        </div>
-        <div class="timeline-card" data-period="afternoon">
-          <span class="card-time">12:00+</span>
-          <span class="card-badge rest">Rest</span>
-          <h3>Departure</h3>
-          <p>Security, boarding. Safe travels home.</p>
-        </div>
-      </div>
-      <div class="mrt-section">
-        <h4>MRT routes today (from hostel: Telok Ayer)</h4>
-        <div class="mrt-route-block">
-          <p><strong>Hostel → Changi Airport:</strong> Telok Ayer <span class="mrt-line dt">DT</span> → Bugis (change) → <span class="mrt-line ew">EW</span> to Changi Airport.</p>
-          <p class="mrt-meta">~45 min</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Suggestions -->
-    <section class="suggestions-section" id="suggestions">
-      <h2 class="section-title">Suggestions</h2>
-      <div class="suggestions-track" id="suggestionsTrack">
-        <article class="suggestion-card">
-          <span class="suggestion-icon">🍜</span>
-          <h4>Affordable eats</h4>
-          <p>Maxwell FC, Old Airport Rd, Lau Pa Sat, Tekka Centre.</p>
-        </article>
-        <article class="suggestion-card">
-          <span class="suggestion-icon">☕</span>
-          <h4>Coffee stops</h4>
-          <p>Chye Seng Huat, Nylon, Common Man Coffee Roasters.</p>
-        </article>
-        <article class="suggestion-card">
-          <span class="suggestion-icon">📷</span>
-          <h4>Photo spots</h4>
-          <p>Marina Bay promenade, Supertrees, Haji Lane, Jewel vortex.</p>
-        </article>
-        <article class="suggestion-card">
-          <span class="suggestion-icon">🪑</span>
-          <h4>Rest breaks</h4>
-          <p>Gardens by the Bay benches, Marina Bay Shoppes, library@orchard.</p>
-        </article>
-        <article class="suggestion-card">
-          <span class="suggestion-icon">🌧</span>
-          <h4>Rain backup</h4>
-          <p>Jewel, museums (ArtScience, National), Orchard malls, Bugis Junction.</p>
-        </article>
-        <article class="suggestion-card">
-          <span class="suggestion-icon">🚇</span>
-          <h4>MRT tips</h4>
-          <p>Get EZ-Link or use contactless. Avoid peak 8–9am, 5–7pm. Mind the gap.</p>
-        </article>
-      </div>
-      <div class="suggestions-dots" id="suggestionsDots"></div>
-    </section>
-  </main>
-
-  <!-- Today's Plan overlay -->
-  <div class="overlay today-overlay" id="todayOverlay" aria-hidden="true">
-    <div class="overlay-backdrop" id="todayOverlayBackdrop"></div>
-    <div class="overlay-panel today-panel">
-      <button class="overlay-close" id="todayOverlayClose" aria-label="Close">×</button>
-      <h3 id="todayOverlayTitle">Today's Plan</h3>
-      <div class="today-content" id="todayOverlayContent"></div>
+    <div class="modal-body">
+      <img src="https://cdn.jsdelivr.net/gh/kaihendry/mrt@gh-pages/map.svg" alt="Singapore MRT and LRT system map" loading="lazy" onerror="this.style.display='none';document.getElementById('mapFallback').hidden=false;">
+      <p id="mapFallback" class="muted" hidden>Map image couldn't load — use the official LTA map instead.</p>
+      <a class="btn btn-primary btn-block" href="https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_infrastructure.html" target="_blank" rel="noopener">Open official LTA map ↗</a>
     </div>
   </div>
+</div>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-    <img id="lightboxImg" src="" alt="" />
-  </div>
-
-  <!-- Singapore MRT Map overlay -->
-  <div class="overlay mrt-map-overlay" id="mrtMapOverlay" aria-hidden="true">
-    <div class="overlay-backdrop" id="mrtMapOverlayBackdrop"></div>
-    <div class="overlay-panel mrt-map-panel">
-      <button class="overlay-close" id="mrtMapOverlayClose" aria-label="Close">×</button>
-      <h3>Singapore MRT Map</h3>
-      <div class="mrt-map-wrap">
-        <img src="https://cdn.jsdelivr.net/gh/kaihendry/mrt@gh-pages/map.svg" alt="Singapore MRT and LRT system map" class="mrt-map-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <p class="mrt-map-fallback" style="display:none;">Map image couldn’t load. Use the link below for the official map.</p>
-        <p class="mrt-map-intro">View the latest MRT and LRT system map on the official Land Transport Authority website.</p>
-        <a href="https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_infrastructure.html" target="_blank" rel="noopener" class="btn-hero mrt-map-link">Open MRT map (LTA.gov.sg) ↗</a>
-        <p class="mrt-map-credit">For routes and service info: <a href="https://www.lta.gov.sg" target="_blank" rel="noopener">LTA.gov.sg</a></p>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
